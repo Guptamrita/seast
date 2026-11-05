@@ -33,6 +33,8 @@ import Notices from "./pages/Notices";
 import Auth from "./pages/Auth";
 import Dashboard from "./pages/Dashboard";
 import { AuthProvider } from "./hooks/useAuth";
+import { SiteAuthProvider } from "./hooks/useSiteAuth";
+import SiteAuthGuard from "./components/SiteAuthGuard";
 
 const queryClient = new QueryClient();
 
@@ -165,9 +167,13 @@ const App = () => {
       <TooltipProvider>
         <Sonner />
         <BrowserRouter>
-          <AuthProvider>
-            <AppContent />
-          </AuthProvider>
+          <SiteAuthProvider>
+            <SiteAuthGuard>
+              <AuthProvider>
+                <AppContent />
+              </AuthProvider>
+            </SiteAuthGuard>
+          </SiteAuthProvider>
         </BrowserRouter>
       </TooltipProvider>
     </QueryClientProvider>
