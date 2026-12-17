@@ -114,7 +114,7 @@ function AboutSection() {
           Hi, I'm <span className="text-ub-orange">Sahil</span> 👋
         </h2>
         <p className="text-base md:text-lg text-blue-400 font-medium">
-          Full-Stack Developer & Tech Enthusiast
+          5th Level (Manav Sewa) · Full-Stack Developer & Tech Enthusiast
         </p>
       </div>
 

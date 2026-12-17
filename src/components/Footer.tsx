@@ -110,7 +110,7 @@ const Footer = () => {
                   <span>Amrita Gupta</span>
                   <span className="p-0.5 rounded-full bg-emerald-500 text-white text-[8px]">✓</span>
                 </div>
-                <p className="text-[11px] text-slate-400 truncate">Platform Creator & Lead Developer</p>
+                <p className="text-[11px] text-slate-400 truncate">5th Level (Manav Sewa) · Platform Creator</p>
                 <div className="flex items-center gap-3 mt-1">
                   <Link
                     to="/portfolio"
