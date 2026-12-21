@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback, useRef } from "react";
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import {
   Heart,
   Lock,
@@ -35,6 +35,44 @@ function getNextJan1Countdown() {
 
   return { isBirthdayToday: false, days, hours, minutes, seconds };
 }
+
+const reasonsList = [
+  {
+    emoji: "🌟",
+    text: "You're such a kind and wonderful person, and I feel lucky to share such a good bond with you. 💖",
+  },
+  {
+    emoji: "💗",
+    text: "May your day be filled with love, laughter, and endless joy. 🌸",
+  },
+  {
+    emoji: "💕",
+    text: "Wishing you success, happiness, and everything your heart desires in 5th Level (Manav Sewa) & beyond. ✨",
+  },
+  {
+    emoji: "🥳",
+    text: "Stay the amazing person you are—always spreading positivity around. Have the happiest year ahead! 🎂",
+  },
+];
+
+// Ready for user-provided photos (currently using amritaPhoto)
+const memoryCards = [
+  {
+    image: amritaPhoto,
+    date: "January 1 · Special Day",
+    caption: "A bright smile that makes every moment unforgettable. 💖",
+  },
+  {
+    image: amritaPhoto,
+    date: "5th Level · Manav Sewa",
+    caption: "Shining with dedication, kindness, and grace every single day. 🌸",
+  },
+  {
+    image: amritaPhoto,
+    date: "Forever Memories",
+    caption: "Wishing you endless happiness and beautiful adventures ahead! ✨",
+  },
+];
 
 const storyArcs = [
   {
@@ -75,9 +113,12 @@ const AmritaBirthday = () => {
   const [error, setError] = useState(false);
   const [shakeKey, setShakeKey] = useState(0);
   const [countdown, setCountdown] = useState(getNextJan1Countdown);
+  const [revealedReasons, setRevealedReasons] = useState<number>(1);
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const scrollerRef = useRef<HTMLDivElement | null>(null);
+  const storylaneRef = useRef<HTMLElement | null>(null);
+  const reasonsRef = useRef<HTMLElement | null>(null);
 
   const handleDigit = useCallback(
     (digit: string) => {
@@ -146,7 +187,7 @@ const AmritaBirthday = () => {
     return () => clearInterval(timer);
   }, [isUnlocked]);
 
-  // Falling Sakura petals animation (matching Harmann60/Happy-Birthday)
+  // Falling Sakura petals animation
   useEffect(() => {
     if (!isUnlocked) return;
     const canvas = canvasRef.current;
@@ -227,6 +268,14 @@ const AmritaBirthday = () => {
     if (!el) return;
     const delta = direction === "right" ? 320 : -320;
     el.scrollBy({ left: delta, behavior: "smooth" });
+  };
+
+  const handleReasonButton = () => {
+    if (revealedReasons < reasonsList.length) {
+      setRevealedReasons((prev) => prev + 1);
+    } else {
+      storylaneRef.current?.scrollIntoView({ behavior: "smooth" });
+    }
   };
 
   if (!isUnlocked) {
@@ -335,7 +384,7 @@ const AmritaBirthday = () => {
   }
 
   return (
-    <div className="min-h-screen bg-[#F0F8FF] text-[#2c3e50] relative overflow-x-hidden">
+    <div className="min-h-screen bg-gradient-to-br from-[#ffd1dc] via-[#f4e6fa] to-[#ffefd5] text-[#2c3e50] relative overflow-x-hidden">
       {/* Falling Sakura Cherry Blossoms Canvas */}
       <canvas
         ref={canvasRef}
@@ -358,9 +407,9 @@ const AmritaBirthday = () => {
         </button>
       </div>
 
-      {/* Section 1: Hero Welcome */}
-      <header className="min-h-screen relative flex items-center justify-center text-white overflow-hidden bg-gradient-to-br from-[#2c3e50] via-[#4a2545] to-[#ff8fa3]">
-        <div className="absolute inset-0 bg-black/30" />
+      {/* Section 1: Hero Welcome (Sakura + HappyBirthdayGF) */}
+      <header className="min-h-screen relative flex items-center justify-center text-white overflow-hidden bg-gradient-to-br from-[#2c3e50] via-[#6b245b] to-[#ff69b4]">
+        <div className="absolute inset-0 bg-black/25" />
 
         <motion.div
           initial={{ opacity: 0, scale: 0.96 }}
@@ -376,26 +425,26 @@ const AmritaBirthday = () => {
             />
           </div>
 
-          <div className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-pink-500/25 border border-pink-300/40 text-pink-100 text-xs font-bold backdrop-blur">
+          <div className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-pink-500/30 border border-pink-200/50 text-pink-100 text-xs font-bold backdrop-blur">
             <Calendar className="w-3.5 h-3.5" /> Birthday: January 1
           </div>
 
           <h1 className="text-4xl sm:text-6xl md:text-7xl font-black drop-shadow-lg tracking-tight">
-            Happy Birthday, Amrita Gupta!
+            Happy Birthday, Amrita Gupta! 💗
           </h1>
           <p className="text-base sm:text-xl font-semibold text-pink-100">
             Celebrating a wonderful journey of kindness, smiles, and 5th Level (Manav Sewa)
           </p>
 
           {/* Countdown to Jan 1 */}
-          <div className="pt-2">
+          <div className="pt-1">
             {countdown.isBirthdayToday ? (
               <div className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-pink-500/35 border border-pink-200/50 text-xl font-bold tracking-wide backdrop-blur">
                 <Sparkles className="w-5 h-5 text-pink-200" />
                 Today is January 1 — Happy Birthday! 🎉
               </div>
             ) : (
-              <div className="inline-block px-6 py-4 rounded-2xl bg-white/10 border border-white/20 backdrop-blur">
+              <div className="inline-block px-6 py-4 rounded-2xl bg-white/10 border border-white/25 backdrop-blur">
                 <p className="text-xs uppercase tracking-widest text-pink-200 mb-1">
                   Countdown to January 1
                 </p>
@@ -406,23 +455,119 @@ const AmritaBirthday = () => {
               </div>
             )}
           </div>
+
+          <div className="pt-2">
+            <button
+              type="button"
+              onClick={() =>
+                reasonsRef.current?.scrollIntoView({ behavior: "smooth" })
+              }
+              className="px-7 py-3.5 rounded-full bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 text-white font-bold text-sm sm:text-base shadow-xl shadow-pink-500/30 transition transform hover:scale-105 active:scale-95"
+            >
+              Click to Enter Our World 💕
+            </button>
+          </div>
         </motion.div>
       </header>
 
       {/* Main Content */}
-      <main className="container mx-auto px-6 py-12 md:p-12 relative z-10">
-        {/* Section 2: A Special Message For You */}
+      <main className="container mx-auto px-6 py-12 md:p-12 relative z-10 space-y-20">
+        {/* Section 2: Interactive Wishes / Reasons Cards (from HappyBirthdayGF) */}
+        <section ref={reasonsRef} className="max-w-3xl mx-auto text-center pt-4">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-pink-600 mb-3 drop-shadow-sm">
+            Happy Birthday Amrita 💖
+          </h2>
+          <p className="text-sm sm:text-base text-slate-600 mb-8">
+            Click below to reveal each special wish one by one!
+          </p>
+
+          <div className="space-y-4">
+            <AnimatePresence>
+              {reasonsList.slice(0, revealedReasons).map((reason, idx) => (
+                <motion.div
+                  key={idx}
+                  initial={{ opacity: 0, y: 24, scale: 0.96 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  transition={{ duration: 0.4 }}
+                  className="bg-white/90 backdrop-blur p-6 rounded-2xl shadow-lg border border-pink-200 text-left flex items-start gap-4"
+                >
+                  <span className="text-2xl flex-shrink-0">{reason.emoji}</span>
+                  <p className="text-base sm:text-lg text-slate-700 font-medium leading-relaxed">
+                    {reason.text}
+                  </p>
+                </motion.div>
+              ))}
+            </AnimatePresence>
+          </div>
+
+          <div className="mt-8 space-y-3">
+            <button
+              type="button"
+              onClick={handleReasonButton}
+              className="px-7 py-3 rounded-full bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 text-white font-bold text-sm sm:text-base shadow-lg shadow-pink-500/25 transition transform hover:scale-105 active:scale-95"
+            >
+              {revealedReasons < reasonsList.length
+                ? "Click Here... 💕"
+                : "Enter Our Storylane 💫"}
+            </button>
+            <p className="text-xs font-semibold text-pink-700/80">
+              Wish {revealedReasons} of {reasonsList.length}
+            </p>
+          </div>
+        </section>
+
+        {/* Section 3: Our Beautiful Memories Photo Cards (from HappyBirthdayGF last.html) */}
+        <section ref={storylaneRef} className="max-w-6xl mx-auto">
+          <div className="text-center mb-10">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-pink-600 mb-3">
+              Our Beautiful Memories ✨
+            </h2>
+            <p className="text-slate-600 text-sm sm:text-base max-w-xl mx-auto">
+              Every moment with you is a treasure worth celebrating.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            {memoryCards.map((card, idx) => (
+              <motion.div
+                key={idx}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.45, delay: idx * 0.1 }}
+                whileHover={{ y: -8, scale: 1.02 }}
+                className="bg-white/90 rounded-3xl p-5 shadow-xl border border-pink-100 overflow-hidden transition"
+              >
+                <div className="overflow-hidden rounded-2xl mb-4">
+                  <img
+                    src={card.image}
+                    alt={card.date}
+                    className="w-full h-64 object-cover hover:scale-105 transition-transform duration-500"
+                  />
+                </div>
+                <p className="text-lg font-bold text-pink-500 mb-1">
+                  {card.date}
+                </p>
+                <p className="text-sm text-slate-600 leading-relaxed">
+                  {card.caption}
+                </p>
+              </motion.div>
+            ))}
+          </div>
+        </section>
+
+        {/* Section 4: A Special Message For You */}
         <motion.section
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="my-12 md:my-20 max-w-3xl mx-auto text-center"
+          className="max-w-3xl mx-auto text-center"
         >
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-[#ff7aa2] mb-8 drop-shadow-sm">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-pink-600 mb-8 drop-shadow-sm">
             A Special Message For You
           </h2>
-          <div className="text-left text-base sm:text-lg leading-relaxed space-y-4 bg-white p-8 rounded-2xl shadow-lg border border-pink-100">
+          <div className="text-left text-base sm:text-lg leading-relaxed space-y-4 bg-white/95 p-8 rounded-2xl shadow-lg border border-pink-100">
             <p className="font-semibold">Hey Amrita Gupta,</p>
             <p>
               Wish you a very Happy Birthday, Amrita Gupta! May God fulfill all
@@ -436,18 +581,18 @@ const AmritaBirthday = () => {
               always stay yourself and that&apos;s your vibe — we are all very
               lucky to have a real gem like you.
             </p>
-            <p className="text-right mt-6 font-semibold text-[#ff7aa2]">
+            <p className="text-right mt-6 font-semibold text-pink-500">
               Warm Wishes ❤️
             </p>
           </div>
         </motion.section>
 
-        {/* Section 3: Your Story Arc */}
-        <section className="my-16 md:my-24 max-w-5xl mx-auto">
+        {/* Section 5: Your Story Arc */}
+        <section className="max-w-5xl mx-auto">
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-center mb-12 text-[#2c3e50]">
             Your Story Arc
           </h2>
-          <div className="space-y-12">
+          <div className="space-y-10">
             {storyArcs.map((item, idx) => {
               const reverse = idx % 2 === 1;
               return (
@@ -459,7 +604,7 @@ const AmritaBirthday = () => {
                   transition={{ duration: 0.5 }}
                   className={`flex flex-col ${
                     reverse ? "md:flex-row-reverse" : "md:flex-row"
-                  } items-center gap-8 bg-white/80 p-6 rounded-2xl shadow-md border border-pink-100`}
+                  } items-center gap-8 bg-white/90 p-6 rounded-2xl shadow-md border border-pink-100`}
                 >
                   <img
                     src={amritaPhoto}
@@ -471,7 +616,7 @@ const AmritaBirthday = () => {
                       reverse ? "md:text-right" : "md:text-left"
                     } flex-1 space-y-2`}
                   >
-                    <h3 className="text-2xl font-black text-[#ff7aa2]">
+                    <h3 className="text-2xl font-black text-pink-500">
                       {item.title}
                     </h3>
                     <p className="text-base sm:text-lg text-slate-600">
@@ -484,8 +629,8 @@ const AmritaBirthday = () => {
           </div>
         </section>
 
-        {/* Section 4: Hall of Fame */}
-        <section className="my-16 md:my-24 max-w-6xl mx-auto">
+        {/* Section 6: Hall of Fame */}
+        <section className="max-w-6xl mx-auto">
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-center mb-12 text-[#2c3e50]">
             Hall of Fame
           </h2>
@@ -494,7 +639,7 @@ const AmritaBirthday = () => {
               type="button"
               onClick={() => scrollHallOfFame("left")}
               aria-label="Scroll left"
-              className="hidden md:flex absolute left-0 top-1/2 -translate-y-1/2 z-20 bg-white/90 hover:bg-white rounded-full p-2.5 shadow-md text-[#ff7aa2] transition"
+              className="hidden md:flex absolute left-0 top-1/2 -translate-y-1/2 z-20 bg-white/90 hover:bg-white rounded-full p-2.5 shadow-md text-pink-500 transition"
             >
               <ChevronLeft className="w-6 h-6" />
             </button>
@@ -502,7 +647,7 @@ const AmritaBirthday = () => {
               type="button"
               onClick={() => scrollHallOfFame("right")}
               aria-label="Scroll right"
-              className="hidden md:flex absolute right-0 top-1/2 -translate-y-1/2 z-20 bg-white/90 hover:bg-white rounded-full p-2.5 shadow-md text-[#ff7aa2] transition"
+              className="hidden md:flex absolute right-0 top-1/2 -translate-y-1/2 z-20 bg-white/90 hover:bg-white rounded-full p-2.5 shadow-md text-pink-500 transition"
             >
               <ChevronRight className="w-6 h-6" />
             </button>
@@ -516,11 +661,11 @@ const AmritaBirthday = () => {
                   key={card.title}
                   className="snap-center flex-shrink-0 w-10/12 sm:w-1/2 md:w-1/3 lg:w-1/4"
                 >
-                  <div className="bg-white p-6 rounded-2xl shadow-lg text-center h-full border border-pink-100 flex flex-col items-center justify-between space-y-4">
+                  <div className="bg-white/95 p-6 rounded-2xl shadow-lg text-center h-full border border-pink-100 flex flex-col items-center justify-between space-y-4">
                     <div className="w-14 h-14 rounded-2xl bg-pink-50 flex items-center justify-center">
                       <Heart className="w-7 h-7 text-pink-500 fill-pink-500" />
                     </div>
-                    <h3 className="text-2xl font-black text-[#ff7aa2]">
+                    <h3 className="text-2xl font-black text-pink-500">
                       {card.title}
                     </h3>
                     <p className="text-sm text-slate-600">
@@ -533,11 +678,15 @@ const AmritaBirthday = () => {
           </div>
         </section>
 
-        {/* Section 5: Finale */}
-        <section className="my-16 md:my-24 text-center">
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-[#2c3e50] mb-4">
-            Happy Birthday, Amrita Gupta! 🎉
-          </h2>
+        {/* Section 7: Finale */}
+        <section className="text-center pb-8">
+          <motion.h2
+            animate={{ scale: [1, 1.04, 1] }}
+            transition={{ repeat: Infinity, duration: 2 }}
+            className="text-3xl sm:text-4xl md:text-5xl font-black text-pink-600 mb-3"
+          >
+            Happy Birthday, Amrita Gupta! 💖
+          </motion.h2>
           <p className="text-slate-600 text-base sm:text-lg">
             January 1 · Wishing you endless happiness and success!
           </p>
