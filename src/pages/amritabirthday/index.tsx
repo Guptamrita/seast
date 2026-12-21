@@ -101,6 +101,37 @@ const hallOfFameCards = [
   { title: "New Year Star", caption: "Born on January 1 — a fresh start every year!" },
 ];
 
+const ambientHearts = [
+  { left: "8%", delay: 0, duration: 9, emoji: "💖", size: "text-xl" },
+  { left: "18%", delay: 2, duration: 11, emoji: "🌸", size: "text-lg" },
+  { left: "30%", delay: 4, duration: 10, emoji: "💗", size: "text-2xl" },
+  { left: "45%", delay: 1, duration: 12, emoji: "✨", size: "text-lg" },
+  { left: "60%", delay: 3, duration: 9.5, emoji: "💕", size: "text-xl" },
+  { left: "74%", delay: 5, duration: 11.5, emoji: "🦋", size: "text-lg" },
+  { left: "86%", delay: 1.5, duration: 10.5, emoji: "💖", size: "text-2xl" },
+  { left: "94%", delay: 3.5, duration: 9, emoji: "🌸", size: "text-xl" },
+];
+
+const twinkleStars = [
+  { top: "12%", left: "15%", delay: 0 },
+  { top: "22%", left: "82%", delay: 0.8 },
+  { top: "38%", left: "28%", delay: 1.6 },
+  { top: "48%", left: "70%", delay: 0.4 },
+  { top: "65%", left: "12%", delay: 1.2 },
+  { top: "74%", left: "88%", delay: 2.0 },
+  { top: "86%", left: "40%", delay: 0.6 },
+  { top: "18%", left: "52%", delay: 1.4 },
+];
+
+interface BurstItem {
+  id: number;
+  x: number;
+  y: number;
+  emoji: string;
+}
+
+const burstEmojis = ["💖", "💗", "🌸", "✨", "🎉", "💕", "🦋"];
+
 const AmritaBirthday = () => {
   const [isUnlocked, setIsUnlocked] = useState<boolean>(() => {
     try {
@@ -114,11 +145,26 @@ const AmritaBirthday = () => {
   const [shakeKey, setShakeKey] = useState(0);
   const [countdown, setCountdown] = useState(getNextJan1Countdown);
   const [revealedReasons, setRevealedReasons] = useState<number>(1);
+  const [bursts, setBursts] = useState<BurstItem[]>([]);
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const scrollerRef = useRef<HTMLDivElement | null>(null);
   const storylaneRef = useRef<HTMLElement | null>(null);
   const reasonsRef = useRef<HTMLElement | null>(null);
+
+  const triggerBurst = useCallback(() => {
+    const baseId = Date.now();
+    const items: BurstItem[] = Array.from({ length: 16 }, (_, i) => ({
+      id: baseId + i,
+      x: (Math.random() - 0.5) * 320,
+      y: -(80 + Math.random() * 220),
+      emoji: burstEmojis[i % burstEmojis.length],
+    }));
+    setBursts((prev) => [...prev, ...items]);
+    setTimeout(() => {
+      setBursts((prev) => prev.filter((b) => b.id < baseId || b.id >= baseId + 16));
+    }, 1400);
+  }, []);
 
   const handleDigit = useCallback(
     (digit: string) => {
@@ -135,6 +181,7 @@ const AmritaBirthday = () => {
               // ignore storage errors
             }
             setIsUnlocked(true);
+            setTimeout(triggerBurst, 200);
             return "";
           } else {
             setError(true);
@@ -145,7 +192,7 @@ const AmritaBirthday = () => {
         return next;
       });
     },
-    [isUnlocked]
+    [isUnlocked, triggerBurst]
   );
 
   const handleBackspace = useCallback(() => {
@@ -196,7 +243,7 @@ const AmritaBirthday = () => {
     if (!ctx) return;
 
     let animId = 0;
-    const numPetals = 45;
+    const numPetals = 50;
 
     const resizeCanvas = () => {
       canvas.width = window.innerWidth;
@@ -206,14 +253,14 @@ const AmritaBirthday = () => {
     window.addEventListener("resize", resizeCanvas);
 
     const petals = Array.from({ length: numPetals }, () => {
-      const w = 20 + Math.random() * 14;
+      const w = 18 + Math.random() * 14;
       return {
         x: Math.random() * canvas.width,
         y: Math.random() * canvas.height * 2 - canvas.height,
         w,
-        h: 16 + Math.random() * 10,
-        opacity: Math.min(0.85, w / 40),
-        xSpeed: 1.2 + Math.random() * 1.8,
+        h: 15 + Math.random() * 10,
+        opacity: Math.min(0.85, w / 38),
+        xSpeed: 1.1 + Math.random() * 1.7,
         ySpeed: 0.9 + Math.random() * 1.1,
       };
     });
@@ -271,6 +318,7 @@ const AmritaBirthday = () => {
   };
 
   const handleReasonButton = () => {
+    triggerBurst();
     if (revealedReasons < reasonsList.length) {
       setRevealedReasons((prev) => prev + 1);
     } else {
@@ -297,9 +345,13 @@ const AmritaBirthday = () => {
           transition={{ duration: 0.35 }}
           className="relative z-10 max-w-sm w-full rounded-3xl bg-pink-950/40 border border-pink-400/25 backdrop-blur-xl p-7 text-center shadow-2xl space-y-6"
         >
-          <div className="mx-auto w-16 h-16 rounded-2xl bg-gradient-to-br from-pink-500 to-rose-500 flex items-center justify-center shadow-lg shadow-pink-500/30">
+          <motion.div
+            animate={{ scale: [1, 1.08, 1] }}
+            transition={{ repeat: Infinity, duration: 2 }}
+            className="mx-auto w-16 h-16 rounded-2xl bg-gradient-to-br from-pink-500 to-rose-500 flex items-center justify-center shadow-lg shadow-pink-500/30"
+          >
             <Heart className="w-8 h-8 text-white fill-white" />
-          </div>
+          </motion.div>
 
           <div className="space-y-1.5">
             <h1 className="text-2xl font-black tracking-tight text-white">
@@ -384,15 +436,92 @@ const AmritaBirthday = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#ffd1dc] via-[#f4e6fa] to-[#ffefd5] text-[#2c3e50] relative overflow-x-hidden">
+    <motion.div
+      animate={{
+        backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"],
+      }}
+      transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
+      style={{
+        backgroundImage:
+          "linear-gradient(135deg, #ffd1dc 0%, #f4e6fa 25%, #ffefd5 50%, #f4e6fa 75%, #ffd1dc 100%)",
+        backgroundSize: "300% 300%",
+      }}
+      className="min-h-screen text-[#2c3e50] relative overflow-x-hidden"
+    >
       {/* Falling Sakura Cherry Blossoms Canvas */}
       <canvas
         ref={canvasRef}
         className="fixed inset-0 w-full h-full pointer-events-none z-20"
       />
 
+      {/* Ambient Floating Hearts & Butterflies */}
+      <div className="fixed inset-0 pointer-events-none z-10 overflow-hidden">
+        {ambientHearts.map((item, idx) => (
+          <motion.span
+            key={idx}
+            initial={{ y: "105vh", opacity: 0, rotate: 0 }}
+            animate={{
+              y: "-15vh",
+              opacity: [0, 0.7, 0.7, 0],
+              rotate: 360,
+            }}
+            transition={{
+              duration: item.duration,
+              delay: item.delay,
+              repeat: Infinity,
+              ease: "linear",
+            }}
+            style={{ left: item.left }}
+            className={`absolute ${item.size}`}
+          >
+            {item.emoji}
+          </motion.span>
+        ))}
+
+        {/* Twinkling Sparkles */}
+        {twinkleStars.map((star, idx) => (
+          <motion.span
+            key={idx}
+            animate={{ opacity: [0, 0.9, 0], scale: [0.5, 1.3, 0.5] }}
+            transition={{
+              duration: 3,
+              delay: star.delay,
+              repeat: Infinity,
+              ease: "easeInOut",
+            }}
+            style={{ top: star.top, left: star.left }}
+            className="absolute w-2 h-2 rounded-full bg-white shadow-[0_0_10px_#fff]"
+          />
+        ))}
+      </div>
+
+      {/* Celebration Burst Overlay */}
+      <div className="fixed inset-0 pointer-events-none z-40 flex items-center justify-center">
+        <AnimatePresence>
+          {bursts.map((b) => (
+            <motion.span
+              key={b.id}
+              initial={{ opacity: 1, x: 0, y: 0, scale: 0.6 }}
+              animate={{ opacity: 0, x: b.x, y: b.y, scale: 1.4, rotate: 180 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 1.2, ease: "easeOut" }}
+              className="absolute text-2xl"
+            >
+              {b.emoji}
+            </motion.span>
+          ))}
+        </AnimatePresence>
+      </div>
+
       {/* Top Floating Controls */}
       <div className="fixed top-4 right-4 z-30 flex items-center gap-2">
+        <button
+          type="button"
+          onClick={triggerBurst}
+          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/85 hover:bg-white text-pink-600 text-xs font-semibold shadow-md backdrop-blur transition active:scale-95"
+        >
+          <Sparkles className="w-3.5 h-3.5" /> Celebrate
+        </button>
         <Link
           to="/"
           className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/85 hover:bg-white text-[#2c3e50] text-xs font-semibold shadow-md backdrop-blur transition"
@@ -407,31 +536,46 @@ const AmritaBirthday = () => {
         </button>
       </div>
 
-      {/* Section 1: Hero Welcome (Sakura + HappyBirthdayGF) */}
+      {/* Section 1: Hero Welcome */}
       <header className="min-h-screen relative flex items-center justify-center text-white overflow-hidden bg-gradient-to-br from-[#2c3e50] via-[#6b245b] to-[#ff69b4]">
         <div className="absolute inset-0 bg-black/25" />
 
         <motion.div
-          initial={{ opacity: 0, scale: 0.96 }}
-          animate={{ opacity: 1, scale: 1 }}
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
           className="relative z-10 text-center px-4 max-w-3xl mx-auto space-y-5"
         >
-          <div className="mx-auto w-28 h-28 sm:w-32 sm:h-32 rounded-full overflow-hidden border-4 border-pink-200 shadow-2xl">
+          {/* Floating Photo with Pink Glow Ring */}
+          <motion.div
+            animate={{ y: [0, -8, 0] }}
+            transition={{ repeat: Infinity, duration: 3.5, ease: "easeInOut" }}
+            className="mx-auto w-28 h-28 sm:w-32 sm:h-32 rounded-full overflow-hidden border-4 border-pink-200 shadow-[0_0_35px_rgba(255,105,180,0.65)]"
+          >
             <img
               src={amritaPhoto}
               alt="Amrita Gupta"
               className="w-full h-full object-cover"
             />
-          </div>
+          </motion.div>
 
-          <div className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-pink-500/30 border border-pink-200/50 text-pink-100 text-xs font-bold backdrop-blur">
+          <motion.div
+            initial={{ scale: 0.9, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            transition={{ delay: 0.25 }}
+            className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-pink-500/30 border border-pink-200/50 text-pink-100 text-xs font-bold backdrop-blur"
+          >
             <Calendar className="w-3.5 h-3.5" /> Birthday: January 1
-          </div>
+          </motion.div>
 
-          <h1 className="text-4xl sm:text-6xl md:text-7xl font-black drop-shadow-lg tracking-tight">
+          <motion.h1
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.35, duration: 0.6 }}
+            className="text-4xl sm:text-6xl md:text-7xl font-black drop-shadow-lg tracking-tight"
+          >
             Happy Birthday, Amrita Gupta! 💗
-          </h1>
+          </motion.h1>
           <p className="text-base sm:text-xl font-semibold text-pink-100">
             Celebrating a wonderful journey of kindness, smiles, and 5th Level (Manav Sewa)
           </p>
@@ -439,10 +583,14 @@ const AmritaBirthday = () => {
           {/* Countdown to Jan 1 */}
           <div className="pt-1">
             {countdown.isBirthdayToday ? (
-              <div className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-pink-500/35 border border-pink-200/50 text-xl font-bold tracking-wide backdrop-blur">
+              <motion.div
+                animate={{ scale: [1, 1.04, 1] }}
+                transition={{ repeat: Infinity, duration: 2 }}
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-pink-500/35 border border-pink-200/50 text-xl font-bold tracking-wide backdrop-blur"
+              >
                 <Sparkles className="w-5 h-5 text-pink-200" />
                 Today is January 1 — Happy Birthday! 🎉
-              </div>
+              </motion.div>
             ) : (
               <div className="inline-block px-6 py-4 rounded-2xl bg-white/10 border border-white/25 backdrop-blur">
                 <p className="text-xs uppercase tracking-widest text-pink-200 mb-1">
@@ -457,26 +605,34 @@ const AmritaBirthday = () => {
           </div>
 
           <div className="pt-2">
-            <button
+            <motion.button
               type="button"
-              onClick={() =>
-                reasonsRef.current?.scrollIntoView({ behavior: "smooth" })
-              }
-              className="px-7 py-3.5 rounded-full bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 text-white font-bold text-sm sm:text-base shadow-xl shadow-pink-500/30 transition transform hover:scale-105 active:scale-95"
+              whileHover={{ scale: 1.06 }}
+              whileTap={{ scale: 0.94 }}
+              onClick={() => {
+                triggerBurst();
+                reasonsRef.current?.scrollIntoView({ behavior: "smooth" });
+              }}
+              className="px-7 py-3.5 rounded-full bg-gradient-to-r from-pink-500 to-rose-500 text-white font-bold text-sm sm:text-base shadow-xl shadow-pink-500/35"
             >
               Click to Enter Our World 💕
-            </button>
+            </motion.button>
           </div>
         </motion.div>
       </header>
 
       {/* Main Content */}
       <main className="container mx-auto px-6 py-12 md:p-12 relative z-10 space-y-20">
-        {/* Section 2: Interactive Wishes / Reasons Cards (from HappyBirthdayGF) */}
+        {/* Section 2: Interactive Wishes / Reasons Cards */}
         <section ref={reasonsRef} className="max-w-3xl mx-auto text-center pt-4">
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-pink-600 mb-3 drop-shadow-sm">
+          <motion.h2
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-3xl sm:text-4xl md:text-5xl font-black text-pink-600 mb-3 drop-shadow-sm"
+          >
             Happy Birthday Amrita 💖
-          </h2>
+          </motion.h2>
           <p className="text-sm sm:text-base text-slate-600 mb-8">
             Click below to reveal each special wish one by one!
           </p>
@@ -486,9 +642,10 @@ const AmritaBirthday = () => {
               {reasonsList.slice(0, revealedReasons).map((reason, idx) => (
                 <motion.div
                   key={idx}
-                  initial={{ opacity: 0, y: 24, scale: 0.96 }}
+                  initial={{ opacity: 0, y: 24, scale: 0.95 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
-                  transition={{ duration: 0.4 }}
+                  whileHover={{ scale: 1.02 }}
+                  transition={{ type: "spring", stiffness: 260, damping: 20 }}
                   className="bg-white/90 backdrop-blur p-6 rounded-2xl shadow-lg border border-pink-200 text-left flex items-start gap-4"
                 >
                   <span className="text-2xl flex-shrink-0">{reason.emoji}</span>
@@ -501,48 +658,55 @@ const AmritaBirthday = () => {
           </div>
 
           <div className="mt-8 space-y-3">
-            <button
+            <motion.button
               type="button"
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.94 }}
               onClick={handleReasonButton}
-              className="px-7 py-3 rounded-full bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 text-white font-bold text-sm sm:text-base shadow-lg shadow-pink-500/25 transition transform hover:scale-105 active:scale-95"
+              className="px-7 py-3 rounded-full bg-gradient-to-r from-pink-500 to-rose-500 text-white font-bold text-sm sm:text-base shadow-lg shadow-pink-500/25"
             >
               {revealedReasons < reasonsList.length
                 ? "Click Here... 💕"
                 : "Enter Our Storylane 💫"}
-            </button>
+            </motion.button>
             <p className="text-xs font-semibold text-pink-700/80">
               Wish {revealedReasons} of {reasonsList.length}
             </p>
           </div>
         </section>
 
-        {/* Section 3: Our Beautiful Memories Photo Cards (from HappyBirthdayGF last.html) */}
+        {/* Section 3: Our Beautiful Memories Photo Cards */}
         <section ref={storylaneRef} className="max-w-6xl mx-auto">
-          <div className="text-center mb-10">
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-center mb-10"
+          >
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-pink-600 mb-3">
               Our Beautiful Memories ✨
             </h2>
             <p className="text-slate-600 text-sm sm:text-base max-w-xl mx-auto">
               Every moment with you is a treasure worth celebrating.
             </p>
-          </div>
+          </motion.div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
             {memoryCards.map((card, idx) => (
               <motion.div
                 key={idx}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.45, delay: idx * 0.1 }}
-                whileHover={{ y: -8, scale: 1.02 }}
-                className="bg-white/90 rounded-3xl p-5 shadow-xl border border-pink-100 overflow-hidden transition"
+                transition={{ duration: 0.45, delay: idx * 0.12 }}
+                whileHover={{ y: -10, scale: 1.03 }}
+                className="bg-white/90 rounded-3xl p-5 shadow-xl border border-pink-100 overflow-hidden"
               >
                 <div className="overflow-hidden rounded-2xl mb-4">
                   <img
                     src={card.image}
                     alt={card.date}
-                    className="w-full h-64 object-cover hover:scale-105 transition-transform duration-500"
+                    className="w-full h-64 object-cover hover:scale-110 transition-transform duration-500"
                   />
                 </div>
                 <p className="text-lg font-bold text-pink-500 mb-1">
@@ -567,7 +731,10 @@ const AmritaBirthday = () => {
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-pink-600 mb-8 drop-shadow-sm">
             A Special Message For You
           </h2>
-          <div className="text-left text-base sm:text-lg leading-relaxed space-y-4 bg-white/95 p-8 rounded-2xl shadow-lg border border-pink-100">
+          <motion.div
+            whileHover={{ scale: 1.01 }}
+            className="text-left text-base sm:text-lg leading-relaxed space-y-4 bg-white/95 p-8 rounded-2xl shadow-lg border border-pink-100"
+          >
             <p className="font-semibold">Hey Amrita Gupta,</p>
             <p>
               Wish you a very Happy Birthday, Amrita Gupta! May God fulfill all
@@ -584,7 +751,7 @@ const AmritaBirthday = () => {
             <p className="text-right mt-6 font-semibold text-pink-500">
               Warm Wishes ❤️
             </p>
-          </div>
+          </motion.div>
         </motion.section>
 
         {/* Section 5: Your Story Arc */}
@@ -598,10 +765,11 @@ const AmritaBirthday = () => {
               return (
                 <motion.div
                   key={item.title}
-                  initial={{ opacity: 0, x: reverse ? 30 : -30 }}
+                  initial={{ opacity: 0, x: reverse ? 36 : -36 }}
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
-                  transition={{ duration: 0.5 }}
+                  transition={{ duration: 0.55 }}
+                  whileHover={{ scale: 1.02 }}
                   className={`flex flex-col ${
                     reverse ? "md:flex-row-reverse" : "md:flex-row"
                   } items-center gap-8 bg-white/90 p-6 rounded-2xl shadow-md border border-pink-100`}
@@ -656,15 +824,28 @@ const AmritaBirthday = () => {
               ref={scrollerRef}
               className="flex overflow-x-auto scroll-smooth snap-x snap-mandatory gap-6 p-4 -mx-4"
             >
-              {hallOfFameCards.map((card) => (
-                <div
+              {hallOfFameCards.map((card, idx) => (
+                <motion.div
                   key={card.title}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: idx * 0.08 }}
+                  whileHover={{ y: -8, scale: 1.03 }}
                   className="snap-center flex-shrink-0 w-10/12 sm:w-1/2 md:w-1/3 lg:w-1/4"
                 >
                   <div className="bg-white/95 p-6 rounded-2xl shadow-lg text-center h-full border border-pink-100 flex flex-col items-center justify-between space-y-4">
-                    <div className="w-14 h-14 rounded-2xl bg-pink-50 flex items-center justify-center">
+                    <motion.div
+                      animate={{ scale: [1, 1.12, 1] }}
+                      transition={{
+                        repeat: Infinity,
+                        duration: 2.2,
+                        delay: idx * 0.25,
+                      }}
+                      className="w-14 h-14 rounded-2xl bg-pink-50 flex items-center justify-center"
+                    >
                       <Heart className="w-7 h-7 text-pink-500 fill-pink-500" />
-                    </div>
+                    </motion.div>
                     <h3 className="text-2xl font-black text-pink-500">
                       {card.title}
                     </h3>
@@ -672,7 +853,7 @@ const AmritaBirthday = () => {
                       &ldquo;{card.caption}&rdquo;
                     </p>
                   </div>
-                </div>
+                </motion.div>
               ))}
             </div>
           </div>
@@ -681,15 +862,24 @@ const AmritaBirthday = () => {
         {/* Section 7: Finale */}
         <section className="text-center pb-8">
           <motion.h2
-            animate={{ scale: [1, 1.04, 1] }}
+            animate={{ scale: [1, 1.05, 1] }}
             transition={{ repeat: Infinity, duration: 2 }}
             className="text-3xl sm:text-4xl md:text-5xl font-black text-pink-600 mb-3"
           >
             Happy Birthday, Amrita Gupta! 💖
           </motion.h2>
-          <p className="text-slate-600 text-base sm:text-lg">
+          <p className="text-slate-600 text-base sm:text-lg mb-5">
             January 1 · Wishing you endless happiness and success!
           </p>
+          <motion.button
+            type="button"
+            whileHover={{ scale: 1.06 }}
+            whileTap={{ scale: 0.94 }}
+            onClick={triggerBurst}
+            className="px-6 py-3 rounded-full bg-gradient-to-r from-pink-500 to-rose-500 text-white font-bold text-sm shadow-lg shadow-pink-500/30"
+          >
+            Send Birthday Love 💖
+          </motion.button>
         </section>
       </main>
 
@@ -698,7 +888,7 @@ const AmritaBirthday = () => {
         <p className="font-medium">Enjoy your day to the fullest.</p>
         <p className="text-sm opacity-70 mt-2">Hope you liked it...</p>
       </footer>
-    </div>
+    </motion.div>
   );
 };
 
