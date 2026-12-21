@@ -32,7 +32,10 @@ import Sahil from "./pages/Sahil";
 import Notices from "./pages/Notices";
 import Auth from "./pages/Auth";
 import Dashboard from "./pages/Dashboard";
+import AmritaBirthday from "./pages/amritabirthday";
 import { AuthProvider } from "./hooks/useAuth";
+import { SiteAuthProvider } from "./hooks/useSiteAuth";
+import SiteAuthGuard from "./components/SiteAuthGuard";
 
 const queryClient = new QueryClient();
 
@@ -130,6 +133,16 @@ const AppContent = () => {
           }
         />
         <Route path="/auth" element={<Auth />} />
+        <Route
+          path="/amritabirthday"
+          element={
+            <SiteAuthProvider>
+              <SiteAuthGuard>
+                <AmritaBirthday />
+              </SiteAuthGuard>
+            </SiteAuthProvider>
+          }
+        />
         <Route path="/sahil" element={<Navigate to="/" replace />} />
         <Route path="/sahil-portfolio" element={<Navigate to="/" replace />} />
         <Route element={<Layout />}>
