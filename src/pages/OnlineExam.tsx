@@ -35,8 +35,9 @@ const OnlineExam = () => {
   return (
     <div className="min-h-screen bg-[#f8fafc] text-slate-800 py-8">
       <SEO
-        title="18+ Real Online Mock Exams (2081/2082 Edition)"
-        description="Take real-time timed Loksewa Computer Operator online mock exams with 50 questions, instant scoring, negative marking calculation, and performance analytics."
+        title="Computer Operator PSC Online Mock Exam (2081/2082 Test Series)"
+        description="Take free real-time Loksewa Computer Operator online mock tests with 50 questions, 45-minute timer, negative marking, and instant score analysis."
+        keywords="computer operator psc online mock test, loksewa computer operator online exam, psc mock test nepal, computer operator model question 2082, loksewa online test"
         canonical="https://amritagupta.com.np/online-exam"
       />
       <div className="container mx-auto px-4 max-w-7xl">

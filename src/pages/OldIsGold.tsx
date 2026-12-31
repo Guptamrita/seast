@@ -29,8 +29,9 @@ const OldIsGold = () => {
   return (
     <div className="min-h-screen bg-[#f8fafc] text-slate-800">
       <SEO
-        title="74+ Old Question Papers & Past Exam Sets (2064–2082 BS)"
-        description="Practice official Loksewa Computer Operator past exam papers from 2064 to 2082 BS. Realistic exam questions with verified answer keys."
+        title="Loksewa Computer Operator Old Question Papers (74+ Sets 2064–2082 BS)"
+        description="Free Loksewa Computer Operator old question papers and past PSC exam sets from 2064 to 2082 BS with verified answer keys for 4th Level, 5th Level & IT Officer."
+        keywords="loksewa computer operator old question, computer operator psc past paper, loksewa old question paper 2081 2082, computer operator 5th level old question, assistant computer operator old question"
         canonical="https://amritagupta.com.np/old-is-gold"
       />
       {/* Hero Section */}

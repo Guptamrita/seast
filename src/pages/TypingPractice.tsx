@@ -527,8 +527,9 @@ export default function TypingPractice() {
   return (
     <div className={`min-h-screen ${curTheme.bg} ${curTheme.text} py-8 px-4 sm:px-6 lg:px-8 font-sans selection:bg-blue-600 selection:text-white transition-colors duration-300`}>
       <SEO
-        title="Nepali & English Speed Typing Master with Live Virtual Keyboard & Accordion Sets (120+ Sets)"
-        description="Real-time Nepali Unicode, Preeti & English typing speed test with accordion set explorer, live countdown clock options, dynamic virtual keyboard, and Loksewa PSC benchmark simulation."
+        title="Loksewa Nepali & English Typing Test (Preeti, Unicode & Speed Master)"
+        description="Free Loksewa Computer Operator typing test for Nepali Preeti, Unicode, and English with live WPM, accuracy, virtual keyboard, and 120+ PSC practice sets."
+        keywords="loksewa typing test, preeti typing test online, nepali unicode typing practice, computer operator typing test nepal, loksewa english typing test"
         canonical="https://amritagupta.com.np/typing"
       />
 

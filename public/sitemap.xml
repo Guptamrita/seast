@@ -87,15 +87,39 @@
   <!-- Daily MCQ Challenge -->
   <url>
     <loc>https://amritagupta.com.np/daily-mcq</loc>
-    <lastmod>2026-08-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
+  </url>
+
+  <!-- Courses -->
+  <url>
+    <loc>https://amritagupta.com.np/courses</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
+  <!-- Practical Exam Sets (4th & 5th Level) -->
+  <url>
+    <loc>https://amritagupta.com.np/practical</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
+  <!-- PSC Notices -->
+  <url>
+    <loc>https://amritagupta.com.np/notices</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
   </url>
 
   <!-- National Leaderboard -->
   <url>
     <loc>https://amritagupta.com.np/leaderboard</loc>
-    <lastmod>2026-08-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.75</priority>
   </url>

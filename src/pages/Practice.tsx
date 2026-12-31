@@ -125,8 +125,9 @@ const Practice = () => {
   return (
     <>
       <SEO
-        title="Subject-wise MCQ Practice (15,000+ Questions)"
-        description="Comprehensive Loksewa Computer Operator MCQs by topic: Fundamentals, OS, Word, Excel, DBMS, Web Design, Cyber Security, Networking & General Knowledge."
+        title="Loksewa Computer Operator MCQ Practice (15,000+ PSC Questions)"
+        description="Practice 15,000+ Loksewa Computer Operator PSC MCQs topic-wise: Computer Fundamentals, OS, MS Word, Excel, DBMS, Web Design, Networking, Cyber Security & GK."
+        keywords="loksewa computer operator mcq, computer operator psc mcq, loksewa computer operator objective questions, 4th level computer operator mcq, 5th level computer operator mcq, it officer mcq nepal"
         canonical="https://amritagupta.com.np/practice"
       />
       <div className="min-h-screen bg-[#f8fafc] text-slate-800 py-8">

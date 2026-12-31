@@ -117,8 +117,9 @@ const Index = () => {
   return (
     <PageTransition>
       <SEO
-        title="PSC Study Hub — Your Success in PSC Starts Here!"
-        description="A complete learning platform for PSC aspirants. Get study materials, practice MCQs, improve typing skills and stay updated with the latest news."
+        title="Loksewa Computer Operator Note, PSC MCQs, Old Papers & Mock Test"
+        description="Free Loksewa Computer Operator notes, 15,000+ Computer Operator PSC MCQs, 74+ old question papers (2064–2082 BS), online mock exams, practical sets, syllabus, and Nepali/English typing test."
+        keywords="loksewa computer operator note, computer operator psc, loksewa computer operator, psc computer operator preparation, computer operator 5th level, assistant computer operator 4th level, it officer loksewa, loksewa computer operator mcq, loksewa old question paper, preeti typing test, psc study hub"
         canonical="https://amritagupta.com.np/"
       />
 

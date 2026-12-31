@@ -123,8 +123,9 @@ const Notes = () => {
     <div className="min-h-screen bg-[#f8fafc] text-slate-800 py-8">
       <div className="container mx-auto px-4 max-w-6xl animate-fade-in">
         <SEO
-          title="Loksewa Computer Operator Study Notes & Revision Capsules"
-          description="High-yield study notes, cyber security laws, OS architectures, DBMS normalization rules, networking models, and shortcut capsules for Loksewa Computer Operator exams."
+          title="Loksewa Computer Operator Note & Revision Capsules (PDF / Free)"
+          description="Free Loksewa Computer Operator notes: Computer Fundamentals, Operating System, MS Word, Excel, PowerPoint, Access DBMS, Networking, Cyber Security, HTML & shortcut keys for PSC Nepal."
+          keywords="loksewa computer operator note, computer operator notes pdf, computer operator psc notes, loksewa 5th level computer operator notes, assistant computer operator 4th level notes, computer operator shortcut keys, dbms normalization loksewa, cyber law nepal loksewa"
           canonical="https://amritagupta.com.np/notes"
         />
         {/* Header */}

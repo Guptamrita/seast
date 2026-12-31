@@ -155,8 +155,9 @@ const Downloads = () => {
   return (
     <div className="min-h-screen bg-[#f8fafc] text-slate-800 py-8">
       <SEO
-        title="Free Loksewa Software, Fonts, PDF Papers & Tools Downloads"
-        description="Download Nepali Preeti and Kalimati fonts, Typeshala, MS Office, typing test tools, PDF question papers, and essential utilities for Computer Operator exams."
+        title="Loksewa Computer Operator PDF Notes, Fonts & Syllabus Downloads"
+        description="Download free Loksewa Computer Operator notes PDF, Preeti & Kalimati Nepali fonts, past question papers, syllabus, and practical tools."
+        keywords="loksewa computer operator notes pdf download, preeti font download, kalimati font download, computer operator psc pdf, loksewa syllabus pdf"
         canonical="https://amritagupta.com.np/downloads"
       />
       <div className="container mx-auto px-4 max-w-6xl">
