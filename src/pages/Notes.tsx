@@ -4,6 +4,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { Lock, Shield, BookOpen, Sparkles, Search, Tag, Calendar, CheckCircle2 } from "lucide-react";
 import { Link } from "react-router-dom";
 import SEO from "@/components/SEO";
+import SeoFaqSection from "@/components/SeoFaqSection";
 
 interface Note {
   id: string;
@@ -290,6 +291,29 @@ const Notes = () => {
             <p className="text-slate-400 text-sm">No notes found matching your search.</p>
           </div>
         )}
+
+        <SeoFaqSection
+          schemaId="notes"
+          heading="Loksewa Computer Operator Notes — Frequently Asked Questions"
+          subheading="Quick answers on Computer Operator PSC study notes, chapters, and revision capsules."
+          items={[
+            {
+              question: "Which chapters are covered in these Loksewa Computer Operator notes?",
+              answer:
+                "These notes cover all major Loksewa Computer Operator and IT Officer chapters including Computer Fundamentals, Operating Systems, MS Word, MS Excel formulas, MS Access DBMS & Normalization, MS PowerPoint, Computer Networks (OSI/TCP-IP), HTML & Web Design, Cyber Security, Hardware Troubleshooting, and Nepal IT Legislation (Electronic Transaction Act 2063 & ICT Policy 2072).",
+            },
+            {
+              question: "Are these Computer Operator notes useful for both 4th Level and 5th Level PSC?",
+              answer:
+                "Yes, the revision capsules and shortcut key guides are designed for 4th Level Assistant Computer Operator, 5th Level Computer Operator, Provincial PSC, and IT Officer objective and subjective exams.",
+            },
+            {
+              question: "How can I download Computer Operator PDF notes and past papers?",
+              answer:
+                "You can browse all revision capsules right here for free or visit the Downloads section on PSC Study Hub for syllabus PDFs, Nepali Preeti/Kalimati fonts, and past question paper collections.",
+            },
+          ]}
+        />
       </div>
     </div>
   );

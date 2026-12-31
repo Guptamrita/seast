@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import { PageTransition } from "@/components/PageTransition";
 import SEO from "@/components/SEO";
+import SeoFaqSection from "@/components/SeoFaqSection";
 import { motion } from "framer-motion";
 import amritaPhoto from "@/assets/amrita-photo.jpg";
 import pscHeroBanner from "@/assets/psc-hero-banner.jpg";
@@ -356,6 +357,35 @@ const Index = () => {
               ))}
             </div>
           </section>
+
+          {/* SEO Study Guide & FAQ Section */}
+          <SeoFaqSection
+            schemaId="home"
+            heading="Loksewa Computer Operator & PSC IT Preparation Guide (FAQ)"
+            subheading="Common questions about Computer Operator PSC syllabus, notes, MCQs, practical exam, and typing tests in Nepal."
+            items={[
+              {
+                question: "Where can I find free Loksewa Computer Operator notes and MCQs?",
+                answer:
+                  "PSC Study Hub provides 100% free Loksewa Computer Operator notes, 15,000+ subject-wise MCQs, 74+ official past question papers (2064–2082 BS), practical sets, and online mock exams for both 4th Level Assistant Computer Operator and 5th Level Computer Operator.",
+              },
+              {
+                question: "What is the exam pattern for Computer Operator PSC in Nepal?",
+                answer:
+                  "The Public Service Commission (Loksewa Aayog) Computer Operator exam consists of Phase I Written Exam (Objective MCQs and Subjective theory covering Computer Fundamentals, OS, MS Office, DBMS, Networking, Web Design, Cyber Security, and IT Legislation) followed by Phase II Practical Test (MS Word, Excel, PowerPoint, Access, HTML, English & Nepali typing) and Interview.",
+              },
+              {
+                question: "Does PSC Study Hub cover Provincial PSC, NOC, NEA, and Banking IT exams?",
+                answer:
+                  "Yes. All notes, mock tests, and syllabi are aligned with Federal Loksewa Aayog, all 7 Provincial PSC (Pradesh Loksewa), Nepal Oil Corporation (NOC), Nepal Electricity Authority (NEA), Nepal Telecom (NTC), and Banking IT Assistant exams.",
+              },
+              {
+                question: "Can I practice Nepali Preeti and Unicode typing for Loksewa here?",
+                answer:
+                  "Yes, the Typing Practice page includes 120+ timed Nepali Preeti, Nepali Unicode, and English typing test sets with live WPM, accuracy tracking, and an interactive virtual keyboard.",
+              },
+            ]}
+          />
 
           {/* Motivational Quote Banner */}
           <section className="bg-gradient-to-r from-blue-700 via-sky-600 to-indigo-700 text-white rounded-3xl p-8 sm:p-10 text-center relative overflow-hidden shadow-sm">
