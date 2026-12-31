@@ -41,6 +41,17 @@ const queryClient = new QueryClient();
 const AppContent = () => {
   const location = useLocation();
 
+  // Track SPA route changes in Google Analytics 4
+  useEffect(() => {
+    const gtag = (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag;
+    if (typeof gtag === "function") {
+      gtag("event", "page_view", {
+        page_path: location.pathname + location.search,
+        page_title: document.title,
+      });
+    }
+  }, [location.pathname, location.search]);
+
   // Site content protection: disable right-click, copy, cut, print shortcuts & drag
   useEffect(() => {
     const handleContextMenu = (e: MouseEvent) => {
