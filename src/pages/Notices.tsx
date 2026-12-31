@@ -97,8 +97,9 @@ export default function Notices() {
   return (
     <div className="min-h-screen bg-[#f8fafc] text-slate-800 pb-20">
       <SEO
-        title="TU Service Commission Notices & Vacancies — Live Updates"
-        description="Latest official notices, exam schedules, vacancy advertisements, and results from Tribhuvan University Service Commission (tusc.tu.edu.np)."
+        title="Loksewa, TU Service Commission Notices & IT Vacancies Nepal"
+        description="Latest official notices, exam schedules, vacancy advertisements, and results for Computer Operator, IT Officer, and Tribhuvan University Service Commission (tusc.tu.edu.np)."
+        keywords="loksewa notice nepal, computer operator vacancy nepal, psc exam schedule nepal, tu service commission notice, it officer vacancy nepal, loksewa result"
         canonical="https://amritagupta.com.np/notices"
       />
 

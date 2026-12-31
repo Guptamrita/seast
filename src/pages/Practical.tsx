@@ -234,8 +234,9 @@ export default function Practical() {
   return (
     <div className="min-h-screen bg-[#f8fafc] text-slate-800 pb-20">
       <SEO
-        title="Practical Set Practice (4th Level & 5th Level) — Loksewa Nepal"
-        description="Official practical exam preparation sets for 4th Level Assistant Computer Operator & 5th Level Computer Operator."
+        title="Loksewa Computer Operator Practical Exam Sets (4th & 5th Level)"
+        description="Official practical exam preparation sets for 4th Level Assistant Computer Operator & 5th Level Computer Operator: MS Word, Excel formulas, PowerPoint, Access, and HTML tasks."
+        keywords="loksewa computer operator practical exam, computer operator practical question nepal, 4th level practical set, 5th level computer operator practical, ms word excel powerpoint access practical loksewa, computer operator skill test"
         canonical="https://amritagupta.com.np/practical"
       />
 

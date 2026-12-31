@@ -314,6 +314,7 @@ export default function Syllabus() {
             ? `View ${currentSyllabus.title} official curriculum and syllabus PDF on PSC Study Hub.`
             : "Comprehensive official PSC curriculum for Computer Operator, IT Assistant, Telecom, Oil Corporation, NEA, KUKL & Universities."
         }
+        keywords="loksewa computer operator syllabus, computer operator psc syllabus 2081 2082, assistant computer operator 4th level syllabus, computer operator 5th level syllabus, it officer 7th level syllabus, pradesh loksewa computer operator syllabus, noc nea ntc syllabus, loksewa pathyakram pdf"
         canonical="https://amritagupta.com.np/syllabus"
       />
 

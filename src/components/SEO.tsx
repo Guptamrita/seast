@@ -15,7 +15,7 @@ export interface SEOProps {
 const BASE_URL = "https://amritagupta.com.np";
 const DEFAULT_TITLE = "PSC Study Hub — Loksewa Computer Operator Notes, MCQs & Mock Test";
 const DEFAULT_DESCRIPTION = "Nepal's #1 free Loksewa Computer Operator & PSC IT preparation hub. Computer Operator notes PDF, 15,000+ MCQs, 74+ Old Question Papers (2064–2082), Online Mock Exams, Practical Sets & Typing Test.";
-const DEFAULT_KEYWORDS = "loksewa computer operator note, computer operator psc, loksewa computer operator, computer operator notes pdf, loksewa computer operator mcq, assistant computer operator 4th level, computer operator 5th level, it officer loksewa nepal, psc nepal computer operator, loksewa old question paper, loksewa syllabus, preeti typing test, provincial psc, psc study hub, amrita gupta";
+const DEFAULT_KEYWORDS = "loksewa computer operator note, computer operator psc, loksewa computer operator, computer operator notes pdf, loksewa computer operator mcq, computer operator question paper, assistant computer operator 4th level, computer operator 5th level, it officer loksewa nepal, psc nepal computer operator, loksewa old question paper, loksewa computer operator syllabus, computer operator practical exam, preeti typing test, nepali unicode typing, provincial psc computer operator, pradesh loksewa, banking it nepal, noc nea ntc computer operator, psc study hub, amrita gupta";
 const DEFAULT_OG_IMAGE = "https://amritagupta.com.np/samrita-icon-transparent.png";
 
 export const SEO: React.FC<SEOProps> = ({

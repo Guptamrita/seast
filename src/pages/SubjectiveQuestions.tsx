@@ -235,8 +235,9 @@ const SubjectiveQuestions = () => {
   return (
     <PageTransition className="min-h-screen bg-[#f8fafc] text-slate-800 py-8">
       <SEO
-        title="Subjective & Theory Question Bank | Loksewa Computer Operator"
-        description="Comprehensive collection of Loksewa subjective theory questions, technical definitions, comparisons, and structured answers for Computer Operator written exams."
+        title="Loksewa Computer Operator Subjective & Theory Questions & Answers"
+        description="Comprehensive collection of Loksewa subjective theory questions, technical definitions, comparisons, and structured answers for Computer Operator & IT Officer written exams."
+        keywords="loksewa computer operator subjective questions, computer operator written exam questions, it officer subjective questions nepal, computer operator short notes, psc theory question bank"
         canonical="https://amritagupta.com.np/subjective"
       />
       <div className="container mx-auto px-4 max-w-5xl">

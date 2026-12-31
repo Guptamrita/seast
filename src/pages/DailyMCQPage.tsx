@@ -7,8 +7,9 @@ const DailyMCQPage = () => {
   return (
     <div className="min-h-screen bg-[#f8fafc] text-slate-800">
       <SEO
-        title="Daily MCQ Question Challenge & Solutions"
-        description="Daily fresh Loksewa Computer Operator MCQ challenge with instant explanation, correct answer key, and daily streak rewards."
+        title="Daily Loksewa Computer Operator MCQ Quiz & Explanation"
+        description="Daily fresh Loksewa Computer Operator MCQ challenge with instant explanation, correct answer key, and daily streak rewards for PSC Nepal aspirants."
+        keywords="daily loksewa mcq, computer operator daily quiz, psc computer operator question of the day, loksewa it mcq today"
         canonical="https://amritagupta.com.np/daily-mcq"
       />
       <div className="container mx-auto px-4 py-10 max-w-3xl">

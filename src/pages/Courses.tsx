@@ -210,8 +210,9 @@ export default function Courses() {
   return (
     <div className="min-h-screen bg-[#f8fafc] text-slate-800 pb-20">
       <SEO
-        title="Courses & Preparation Modules"
+        title="Loksewa Computer Operator & IT Officer Courses (Free Study Modules)"
         description="Comprehensive study courses for Computer Operator, IT Officer & Loksewa exams. Master Computer Fundamentals, Networking, Operating Systems, Office Suite, Web Technologies & Programming."
+        keywords="loksewa computer operator course, computer operator psc class online, it officer course nepal, ms office loksewa course, networking dbms operating system loksewa, free computer operator preparation"
         canonical="https://amritagupta.com.np/courses"
       />
 
