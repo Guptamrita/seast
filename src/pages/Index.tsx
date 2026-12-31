@@ -303,7 +303,7 @@ const Index = () => {
                     Amrita Gupta
                   </h2>
                   <p className="text-xs sm:text-sm text-slate-200 max-w-xl leading-relaxed">
-                    5th Level (Manav Sewa) & Frontend Web Designer. Created <strong>PSC Study Hub</strong> to empower Loksewa, Provincial PSC, NOC & Banking IT aspirants with 100% free, premium test prep resources.
+                    IT Officer at National Human Rights Commission, Nepal & Frontend Web Designer. Created <strong>PSC Study Hub</strong> to empower Loksewa, Provincial PSC, NOC & Banking IT aspirants with 100% free, premium test prep resources.
                   </p>
                 </div>
               </div>
